@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>a little something</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+
+  <!-- 1. LOCKED (before midnight) -->
+  <section id="lock" class="screen lock" hidden>
+    <div class="note pinned">
+      <span class="pin"></span>
+      <h1 class="hand" data-t="lock.heading"></h1>
+      <div class="countdown" id="countdown">
+        <div><b id="cd-d">00</b><span>days</span></div>
+        <div><b id="cd-h">00</b><span>hours</span></div>
+        <div><b id="cd-m">00</b><span>min</span></div>
+        <div><b id="cd-s">00</b><span>sec</span></div>
+      </div>
+      <p class="rotating" id="lockLine"></p>
+      <p class="typed small" data-t="lock.note"></p>
+    </div>
+  </section>
+
+  <!-- 2. INTRO (after unlock, before entering) -->
+  <section id="intro" class="screen intro" hidden>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="open">
+      <div class="gift-lid"></div>
+      <div class="gift-box"></div>
+      <div class="gift-ribbon"></div>
+    </div>
+    <p class="typed eyebrow" data-t="intro.eyebrow"></p>
+    <p class="intro-line serif" data-t="intro.line"></p>
+    <button class="btn" id="enterBtn" data-t="intro.button"></button>
+    <p class="sound-hint typed" id="soundHint" hidden>
+      <span class="speaker" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="soundHintText"></span>
+    </p>
+  </section>
+
+  <!-- 3. THE SITE -->
+  <main id="site" hidden>
+
+    <header class="hero" id="top">
+      <p class="typed eyebrow" data-t="hero.eyebrow"></p>
+      <h1 class="hero-title serif" id="heroTitle"></h1>
+      <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 C 40 4, 80 18, 120 10 S 200 4, 240 12 S 290 8, 298 10"/></svg>
+      <p class="hero-sub" data-t="hero.subtitle"></p>
+      <p class="hand days" id="daysLine" hidden></p>
+      <div class="scroll-hint hand">scroll ↓</div>
+    </header>
+
+    <section class="memories" id="memories">
+      <div class="section-head">
+        <span class="num typed">01</span>
+        <h2 class="serif" data-t="memories.heading"></h2>
+        <p data-t="memories.intro"></p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <p class="empty-note hand" id="emptyNote" hidden>
+        No photos yet — upload some into the <code>photos/</code> folder.
+      </p>
+    </section>
+
+    <section class="cake-section" id="cake">
+      <div class="section-head">
+        <span class="num typed">02</span>
+        <h2 class="serif" data-t="cake.heading"></h2>
+        <p data-t="cake.intro"></p>
+      </div>
+      <div class="cake-wrap">
+        <div class="candles" id="candles"></div>
+        <div class="cake-body">
+          <div class="tier tier-top"><div class="drip"></div></div>
+          <div class="tier tier-bottom"><div class="sprinkles"></div></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+      <div class="cake-controls">
+        <button class="btn" id="micBtn">🎤 use the mic</button>
+        <div class="meter" id="meter" hidden><i id="meterFill"></i></div>
+      </div>
+      <p class="hand cake-done" id="cakeDone" hidden></p>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="section-head">
+        <span class="num typed">03</span>
+        <h2 class="serif" data-t="letter.heading"></h2>
+      </div>
+      <div class="envelope locked" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-flap"></div>
+        <div class="env-front"></div>
+        <button class="seal" id="seal" aria-label="open the letter">✶</button>
+      </div>
+      <p class="hand lock-msg" id="letterLockMsg" data-t="letter.lockedText"></p>
+      <article class="paper" id="paper" hidden>
+        <p class="salutation hand" id="salutation"></p>
+        <div id="letterBody"></div>
+        <p class="signoff hand" id="signoff"></p>
+        <p class="signature hand" id="signature"></p>
+      </article>
+    </section>
+
+    <footer class="ending">
+      <h2 class="serif" data-t="ending.heading"></h2>
+      <p data-t="ending.text"></p>
+      <button class="btn ghost" id="replayBtn" data-t="ending.replay"></button>
+      <p class="typed small made" id="madeBy"></p>
+    </footer>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <button id="musicBtn" class="music" hidden aria-label="music">♪</button>
+  <audio id="music" loop preload="none"></audio>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption class="hand" id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

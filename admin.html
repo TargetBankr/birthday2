@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>edit panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <style>
+    :root { --paper:#f6f1e7; --ink:#2b2622; --soft:#6b625a; --accent:#c2410c; --line:#d9cfbd; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Fraunces", Georgia, serif; }
+    header { position:sticky; top:0; z-index:5; background:var(--ink); color:var(--paper); padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    header h1 { font-size:18px; margin:0 auto 0 0; font-weight:600; }
+    button { font:600 14px "Fraunces", serif; border:0; border-radius:3px; padding:9px 14px; cursor:pointer; background:var(--paper); color:var(--ink); }
+    button.main { background:var(--accent); color:#fff; }
+    button.small { padding:5px 9px; font-size:13px; background:#fff; border:1px solid var(--line); }
+    main { max-width:820px; margin:0 auto; padding:20px 16px 80px; }
+    .help { background:#fff; border:1px dashed var(--line); padding:12px 14px; font-size:14px; color:var(--soft); }
+    .help b { color:var(--ink); }
+    fieldset { border:0; border-top:2px solid var(--ink); margin:30px 0 0; padding:14px 0 0; }
+    legend { font-family:"Courier Prime", monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; padding-right:10px; color:var(--accent); }
+    label { display:block; margin:12px 0 0; font-size:14px; font-weight:600; }
+    label small { font-weight:400; color:var(--soft); }
+    input[type=text], input[type=number], input[type=date], input[type=datetime-local], textarea {
+      width:100%; margin-top:4px; padding:9px 10px; border:1px solid var(--line); border-radius:3px; background:#fff; font:15px "Courier Prime", monospace; color:var(--ink);
+    }
+    textarea { min-height:90px; resize:vertical; }
+    textarea.big { min-height:320px; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .colors { display:flex; gap:20px; flex-wrap:wrap; }
+    .colors label { display:flex; align-items:center; gap:8px; }
+    .mem { display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:center; background:#fff; border:1px solid var(--line); padding:8px; margin-top:8px; }
+    .mem img { width:64px; height:64px; object-fit:cover; background:#eee; }
+    .mem .f { display:grid; gap:4px; }
+    .mem .f input { margin:0; padding:6px 8px; font-size:13px; }
+    .mem .btns { display:flex; flex-direction:column; gap:4px; }
+    .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:10px 16px; border-radius:3px; font-size:14px; opacity:0; transition:opacity .3s; pointer-events:none; }
+    .toast.show { opacity:1; }
+    @media (max-width:600px) { .row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>✎ edit panel</h1>
+  <button id="previewBtn">Preview</button>
+  <button id="copyBtn">Copy</button>
+  <button id="dlBtn" class="main">Download config.js</button>
+</header>
+
+<main>
+  <p class="help">
+    Edit anything below → <b>Preview</b> to see it (opens the site past the lock) →
+    <b>Download config.js</b> → on GitHub, upload it to the repo and replace the old one.
+    The site updates in about a minute. Use <b>{name}</b> for their name and <b>{from}</b> for yours anywhere.
+  </p>
+
+  <fieldset>
+    <legend>The basics</legend>
+    <div class="row">
+      <label>Their name <input type="text" data-p="friendName"></label>
+      <label>Nickname <small>(used everywhere if filled)</small><input type="text" data-p="nickname"></label>
+    </div>
+    <div class="row">
+      <label>Your name <input type="text" data-p="fromName"></label>
+      <label>Their birth date <small>(optional — shows "X days of you")</small><input type="date" data-p="birthDate"></label>
+    </div>
+    <div class="row">
+      <label>Site opens at <small>(India time)</small><input type="datetime-local" id="unlock"></label>
+      <label>Browser tab title <input type="text" data-p="siteTitle"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Locked screen (before midnight)</legend>
+    <label>Heading <input type="text" data-p="lock.heading"></label>
+    <label>Rotating lines <small>(one per line)</small><textarea data-p="lock.lines" data-list></textarea></label>
+    <label>Small note <input type="text" data-p="lock.note"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Opening screen</legend>
+    <label>Small top text <input type="text" data-p="intro.eyebrow"></label>
+    <label>Line <input type="text" data-p="intro.line"></label>
+    <label>Button <input type="text" data-p="intro.button"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Top of the page</legend>
+    <label>Small top text <input type="text" data-p="hero.eyebrow"></label>
+    <label>Big title <input type="text" data-p="hero.title"></label>
+    <label>Subtitle <textarea data-p="hero.subtitle"></textarea></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Photo memories</legend>
+    <label>Heading <input type="text" data-p="memories.heading"></label>
+    <label>Intro line <input type="text" data-p="memories.intro"></label>
+    <label>GitHub repo <small>(owner/repo — leave empty if the site is on github.io, it figures it out)</small><input type="text" data-p="memories.repo" placeholder="yourname/birthday"></label>
+    <p class="help" style="margin-top:12px">
+      Photos go in the <b>photos/</b> folder. Name them in order like <b>01-first-day.jpg</b>, <b>02-goa.jpg</b> —
+      the file name becomes the caption if you don't write one. Click <b>Load photos from repo</b> to list them here and add captions + dates.
+    </p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px">
+      <button class="small" id="loadPhotos">Load photos from repo</button>
+      <button class="small" id="addPhoto">+ Add by file name</button>
+    </div>
+    <div id="memList"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Cake</legend>
+    <label>Heading <input type="text" data-p="cake.heading"></label>
+    <label>Instruction line <input type="text" data-p="cake.intro"></label>
+    <div class="row">
+      <label>Candles <small>(1–9)</small><input type="number" min="1" max="9" data-p="cake.candles"></label>
+      <label>After blowing out <input type="text" data-p="cake.doneText"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>The letter</legend>
+    <label>Heading <input type="text" data-p="letter.heading"></label>
+    <label>Text before candles are out <input type="text" data-p="letter.lockedText"></label>
+    <label>Starts with <input type="text" data-p="letter.salutation"></label>
+    <label>Letter <small>(blank line = new paragraph)</small><textarea class="big" data-p="letter.body"></textarea></label>
+    <div class="row">
+      <label>Sign-off <input type="text" data-p="letter.signoff"></label>
+      <label>Signature <input type="text" data-p="letter.signature"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Ending</legend>
+    <label>Heading <input type="text" data-p="ending.heading"></label>
+    <label>Text <input type="text" data-p="ending.text"></label>
+    <div class="row">
+      <label>Button <input type="text" data-p="ending.replay"></label>
+      <label>Credit line <input type="text" data-p="ending.madeBy"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Music &amp; colours</legend>
+    <label>Music file <small>(upload an .mp3 to the repo, e.g. music/song.mp3 — empty = no music)</small><input type="text" data-p="music.file" placeholder="music/song.mp3"></label>
+    <label>Hint on the opening screen <input type="text" data-p="music.hint" placeholder="sound on — there's a song in here"></label>
+    <label>Pop-up after music starts <input type="text" data-p="music.toast" placeholder="can't hear it? press volume up 🔊"></label>
+    <div class="colors" style="margin-top:12px">
+      <label><input type="color" data-p="theme.accent"> accent</label>
+      <label><input type="color" data-p="theme.accent2"> second colour</label>
+      <label><input type="color" data-p="theme.paper"> paper</label>
+    </div>
+  </fieldset>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const S = JSON.parse(JSON.stringify(window.BIRTHDAY || {}));
+  try { const d = localStorage.getItem("bday-draft"); if (d && confirm("You have unsaved edits from last time. Load them?")) Object.assign(S, JSON.parse(d)); } catch (e) {}
+  S.memories = S.memories || {}; S.memories.items = S.memories.items || [];
+
+  const get = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), S);
+  const set = (p, v) => { const ks = p.split("."); let o = S; ks.slice(0, -1).forEach((k) => { o[k] = o[k] || {}; o = o[k]; }); o[ks[ks.length - 1]] = v; };
+  const toast = (t) => { const el = document.getElementById("toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2200); };
+  const save = () => { try { localStorage.setItem("bday-draft", JSON.stringify(S)); } catch (e) {} };
+
+  document.querySelectorAll("[data-p]").forEach((el) => {
+    const p = el.dataset.p, isList = el.hasAttribute("data-list");
+    const v = get(p);
+    el.value = isList ? (v || []).join("\n") : (v == null ? "" : v);
+    el.addEventListener("input", () => {
+      let val = el.value;
+      if (isList) val = val.split("\n").map((s) => s.trim()).filter(Boolean);
+      if (el.type === "number") val = parseInt(val, 10) || 1;
+      set(p, val); save();
+    });
+  });
+
+  // unlock time (IST)
+  const u = document.getElementById("unlock");
+  if (S.unlockAt) u.value = String(S.unlockAt).slice(0, 16);
+  u.addEventListener("input", () => { if (u.value) { S.unlockAt = u.value + ":00+05:30"; save(); } });
+
+  // memories editor
+  const list = document.getElementById("memList");
+  function renderMems() {
+    list.innerHTML = "";
+    S.memories.items.forEach((m, i) => {
+      const row = document.createElement("div"); row.className = "mem";
+      const img = document.createElement("img"); img.src = m.src; img.alt = "";
+      const f = document.createElement("div"); f.className = "f";
+      const inp = (ph, key) => { const x = document.createElement("input"); x.type = "text"; x.placeholder = ph; x.value = m[key] || ""; x.addEventListener("input", () => { m[key] = x.value; if (key === "src") img.src = x.value; save(); }); return x; };
+      f.append(inp("photos/file.jpg", "src"), inp("caption (empty = from file name)", "caption"), inp("date / place (optional)", "date"));
+      const b = document.createElement("div"); b.className = "btns";
+      const btn = (t, fn) => { const x = document.createElement("button"); x.className = "small"; x.textContent = t; x.onclick = fn; return x; };
+      b.append(
+        btn("↑", () => { if (i) { [S.memories.items[i - 1], S.memories.items[i]] = [S.memories.items[i], S.memories.items[i - 1]]; save(); renderMems(); } }),
+        btn("↓", () => { if (i < S.memories.items.length - 1) { [S.memories.items[i + 1], S.memories.items[i]] = [S.memories.items[i], S.memories.items[i + 1]]; save(); renderMems(); } }),
+        btn("✕", () => { S.memories.items.splice(i, 1); save(); renderMems(); })
+      );
+      row.append(img, f, b); list.append(row);
+    });
+  }
+  renderMems();
+
+  document.getElementById("addPhoto").onclick = () => { S.memories.items.push({ src: "photos/", caption: "", date: "" }); save(); renderMems(); };
+
+  document.getElementById("loadPhotos").onclick = async () => {
+    let owner, repo;
+    if (S.memories.repo) [owner, repo] = S.memories.repo.split("/");
+    else if (location.hostname.endsWith(".github.io")) {
+      owner = location.hostname.split(".")[0];
+      const first = location.pathname.split("/").filter(Boolean)[0];
+      repo = first && !first.includes(".") ? first : location.hostname;
+    }
+    if (!owner || !repo) { toast("Fill the GitHub repo box first (owner/repo)"); return; }
+    try {
+      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/photos`);
+      if (!r.ok) throw new Error(r.status);
+      const files = (await r.json()).filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f.name))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      const have = new Set(S.memories.items.map((m) => m.src));
+      let added = 0;
+      files.forEach((f) => { const src = "photos/" + f.name; if (!have.has(src)) { S.memories.items.push({ src, caption: "", date: "" }); added++; } });
+      save(); renderMems(); toast(added + " new photo(s) added");
+    } catch (e) { toast("Couldn't read the repo (" + e.message + "). Is it public?"); }
+  };
+
+  const output = () => "/*\n  Generated by admin.html. Upload this to the repo, replacing the old config.js.\n  {name} = friend's nickname (or name), {from} = your name\n*/\nwindow.BIRTHDAY = " + JSON.stringify(S, null, 2) + ";\n";
+
+  document.getElementById("dlBtn").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([output()], { type: "text/javascript" }));
+    a.download = "config.js"; a.click();
+    toast("Downloaded. Now upload it to the repo.");
+  };
+  document.getElementById("copyBtn").onclick = () => navigator.clipboard.writeText(output()).then(() => toast("Copied — paste into config.js on GitHub"));
+  document.getElementById("previewBtn").onclick = () => { save(); window.open("index.html?peek&draft", "_blank"); };
+})();
+</script>
+</body>
+</html>
